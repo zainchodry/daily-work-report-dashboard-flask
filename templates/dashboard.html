@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if current_user.is_authenticated %}
+<div class="dashboard-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-primary">
+            Welcome, {{ current_user.username or current_user.full_name }} 👋
+        </h3>
+        <div>
+            <a href="{{ url_for('main.add_report') }}" class="btn btn-success me-2">+ Add Report</a>
+            <a href="{{ url_for('main.view_reports') }}" class="btn btn-outline-primary">View My Reports</a>
+        </div>
+    </div>
+
+    <div class="card shadow p-3">
+        <h5 class="text-secondary mb-3">Recent Work Reports</h5>
+        <table class="table table-hover table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Date</th>
+                    <th>Project</th>
+                    <th>Hours Worked</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in reports %}
+                <tr>
+                    <td>{{ report.date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ report.project_name }}</td>
+                    <td>{{ report.hours_worked }}</td>
+                    <td>{{ report.description }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">
+                        No reports found. Add your first report!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="text-center mt-5">
+    <h4 class="text-secondary mb-3">You’re not logged in.</h4>
+    <p class="mb-4">Please log in or create an account to manage your daily work reports.</p>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-primary me-2">Login</a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-outline-secondary">Register</a>
+</div>
+{% endif %}
+
+{% endblock %}

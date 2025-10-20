@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .report-container {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        width: 100%;
+        max-width: 600px;
+        animation: fadeIn 0.7s ease-in-out;
+    }
+
+    .report-container h3 {
+        text-align: center;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        padding: 10px 12px;
+    }
+
+    .form-control:focus {
+        border-color: #5563DE;
+        box-shadow: 0 0 0 0.2rem rgba(85, 99, 222, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #5563DE;
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #3842A7;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="report-container">
+    <h3>Add Daily Work Report</h3>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.date.label(class="form-label") }}
+            {{ form.date(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.project_name.label(class="form-label") }}
+            {{ form.project_name(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.hours_worked.label(class="form-label") }}
+            {{ form.hours_worked(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control", rows=4) }}
+        </div>
+        <div class="d-grid">
+            {{ form.submit(class="btn btn-primary w-100") }}
+        </div>
+    </form>
+</div>
+{% endblock %}
